@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>투석기 시뮬레이터</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 30px; }
+        h1 { margin-bottom: 30px; }
+        .control-panel { 
+            background-color: #f0f0f0; 
+            padding: 20px; 
+            border-radius: 10px; 
+            display: inline-block; 
+            margin-bottom: 30px;
+        }
+        .control-panel div { margin-bottom: 10px; }
+        label { margin-right: 10px; font-weight: bold; }
+        select { padding: 5px; margin-right: 20px; }
+        button { padding: 8px 15px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 5px; }
+        button:hover { background-color: #45a049; }
+        #catapultDisplay { margin-top: 20px; }
+        #catapultImage { 
+            width: 25%; /* 이미지 크기 조절 */
+            height: auto; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+    </style>
+</head>
+<body>
+    <h1>투석기 시뮬레이터</h1>
+    
+    <div class="control-panel">
+        <div>
+            <label for="leverLength">팔 길이:</label>
+            <select id="leverLength" onchange="updateCatapultImage()">
+                <option value="S">짧음</option>
+                <option value="M" selected>보통</option>
+                <option value="L">김</option>
+            </select>
+
+            <label for="weight">발사체 무게:</label>
+            <select id="weight" onchange="updateCatapultImage()">
+                <option value="L">가벼움</option>
+                <option value="M" selected>보통</option>
+                <option value="H">무거움</option>
+            </select>
+        </div>
+        <div>
+            <label for="launchAngle">발사각:</label>
+            <select id="launchAngle" onchange="updateCatapultImage()">
+                <option value="30">낮음 (30°)</option>
+                <option value="45" selected>중간 (45°)</option>
+                <option value="60">높음 (60°)</option>
+            </select>
+            
+            <label for="rubberCount">고무줄 갯수:</label>
+            <select id="rubberCount" onchange="updateCatapultImage()">
+                <option value="2">2개</option>
+                <option value="3" selected>3개</option>
+                <option value="4">4개</option>
+                <option value="5">5개</option>
+            </select>
+        </div>
+        </div>
+
+    <div id="catapultDisplay">
+        <img id="catapultImage" src="images/catapult_M_M_45_3.png" alt="투석기 이미지">
+    </div>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
